@@ -3,4 +3,6 @@
 
 Датасет
 
-В проекте используется Google Play Store Apps Dataset, содержащий более 2,3 млн записей. Из-за большого размера исходный CSV-файл (около 645 МБ) не включён в репозиторий GitHub. Скачать датасет можно по ссылке: https://www.kaggle.com/datasets/gauthamp10/google-playstore-apps. После скачивания файл Google-Playstore.csv необходимо поместить в папку data/
+В проекте используется Google Play Store Apps Dataset, содержащий более 2,3 млн записей. Из-за большого размера исходный CSV-файл (около 645 МБ) не включён в репозиторий GitHub. Скачать датасет можно по ссылке: https://www.kaggle.com/datasets/gauthamp10/google-playstore-apps
+
+После скачивания файл Google-Playstore.csv необходимо поместить в папку data/
