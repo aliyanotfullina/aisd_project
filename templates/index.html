@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">АНАЛИТИКА GOOGLE PLAY</p>
+  <h1>Анализ рынка разработчиков мобильных приложений</h1>
+  <p>Исследование приложений, разработчиков, пользовательской активности и особенностей рынка Google Play.</p>
+  <div class="intro-actions"><a class="button" href="/analytics">Перейти к аналитике</a><a class="button secondary" href="/developers">Найти разработчика</a></div>
+</section>
+<h2>Ключевые показатели рынка</h2>
+<div class="stats">
+  <div class="stat"><b>{{ '{:,}'.format(stats.apps).replace(',', ' ') }}</b><span>приложений</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(stats.developers).replace(',', ' ') }}</b><span>разработчиков</span></div>
+  <div class="stat"><b>{{ stats.categories }}</b><span>категорий</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(stats.reviews).replace(',', ' ') }}</b><span>отзывов</span></div>
+</div>
+<div class="home-columns">
+  <section class="panel"><h2>Исследование рынка</h2><p>Изучайте распределение приложений по категориям, показатели популярности и взаимосвязи между рейтингами, отзывами и установками.</p><a class="text-link" href="/analytics">Открыть аналитику →</a></section>
+  <section class="panel"><h2>Поиск и сравнение</h2><p>Находите приложения и разработчиков по параметрам, изучайте профили и сопоставляйте показатели нескольких компаний.</p><a class="text-link" href="/apps">Перейти к приложениям →</a></section>
+</div>
+{% endblock %}

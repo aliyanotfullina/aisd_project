@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Лаборатория алгоритмов</h1>
+<p class="lead">Шесть алгоритмов проверяются на общей базе Google Play. Для каждого показаны параметры эксперимента, измерения и ограничения. Расчёты выполняются отдельно и сохраняются в кэш.</p>
+{% if not has_results %}
+<section class="panel" style="padding:24px;margin:22px 0">
+  <h2>Эксперименты ещё не рассчитаны</h2>
+  <p>Обычное открытие этой страницы быстрое: обучение моделей и бенчмарки не запускаются автоматически.</p>
+  <form method="post" action="{{ url_for('run_algorithms') }}"><button class="button" type="submit">Запустить шесть экспериментов</button></form>
+  <p class="hint">Первый запуск может занять некоторое время. После расчёта результаты сохраняются; повторное открытие страницы не запускает эксперименты заново.</p>
+</section>
+{% else %}
+<div class="notice">Расчёт завершён: {{ result.generated_at }}. Строк в общей базе: {{ '{:,}'.format(result.row_count).replace(',', ' ') }}.</div>
+{% if result.errors %}<div class="notice"><b>Ошибки отдельных экспериментов:</b><ul>{% for e in result.errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="algorithm-grid">
+{% for card in result.cards %}
+<section class="algorithm-card">
+ <div class="algorithm-top"><span class="algorithm-tag">ЭКСПЕРИМЕНТ</span><span class="algorithm-index">0{{ loop.index }}</span></div>
+ <h2>{{ card.title }}</h2><p>{{ card.description }}</p>
+ {% if card.metrics %}<div class="table-wrap"><table><tbody>{% for name,value in card.metrics %}<tr><th>{{ name }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+ <p class="hint">{{ card.note }}</p>
+</section>
+{% endfor %}
+</div>
+{% set anomaly_card = (result.cards|selectattr('title','equalto','Isolation Forest')|list|first) %}
+{% if anomaly_card and anomaly_card.anomalies %}
+<h2>Приложения с наибольшей оценкой аномальности</h2>
+<div class="table-wrap"><table><thead><tr>{% for key in anomaly_card.anomalies[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr></thead><tbody>{% for row in anomaly_card.anomalies %}<tr>{% for value in row.values() %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% endif %}
+<form method="post" action="{{ url_for('run_algorithms') }}"><button class="button button-secondary" type="submit">Пересчитать эксперименты</button></form>
+{% endif %}
+{% endblock %}

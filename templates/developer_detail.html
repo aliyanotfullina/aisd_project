@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="breadcrumbs"><a href="/developers">← К каталогу разработчиков</a></p>
+<h1>{{ info.developer }}</h1>
+<div class="stats stats-three"><div class="stat"><b>{{ info.app_count }}</b><span>приложений</span></div><div class="stat"><b>{{ '%.2f'|format(info.average_rating) if info.average_rating==info.average_rating else '—' }}</b><span>средний рейтинг</span></div><div class="stat"><b>{{ '{:,.0f}'.format(info.reviews).replace(',', ' ') }}</b><span>отзывов</span></div></div>
+<section class="panel"><h2>Профиль разработчика</h2><p><b>Категории:</b> {{ info.categories or 'Нет информации' }}</p><p><b>Суммарные установки:</b> {{ '{:,.0f}'.format(info.installs).replace(',', ' ') }}</p><a class="text-link" href="/compare">Перейти к сравнению разработчиков →</a></section>
+<h2>Похожие разработчики</h2><p class="lead">Результат поиска MinHash + LSH по сходству наборов категорий.</p>
+{% if similar %}<div class="similar-list">{% for s in similar %}<div><a href="/developer/{{ s.developer|urlencode }}">{{ s.developer }}</a><b>{{ '%.1f'|format(s.similarity*100) }}% сходства</b></div>{% endfor %}</div>{% else %}<p class="empty">Похожие разработчики не найдены: возможно, у профиля недостаточно категорий для сравнения.</p>{% endif %}
+<h2>Приложения разработчика</h2>
+{% if apps %}<div class="table-wrap"><table><thead><tr><th>Название</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th>Установки</th></tr></thead><tbody>{% for a in apps %}<tr>{% for key in ['App Name','Category','Rating','Rating Count','Minimum Installs'] %}<td>{{ a[key] }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">У этого разработчика не найдены приложения.</p>{% endif %}
+{% endblock %}

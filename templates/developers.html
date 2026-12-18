@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Каталог разработчиков</h1>
+<p class="lead">Найдите компанию по названию, категории приложений или показателям.</p>
+<form class="filters" method="get">
+  <label class="wide">Название разработчика<input name="q" placeholder="Например, название компании" value="{{ q }}"></label>
+  <label>Категория<select name="category"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Минимальный рейтинг<input name="minimum" type="number" min="0" max="5" step="0.1" value="{{ minimum }}"></label>
+  <label>Сортировка<select name="sort"><option value="rating" {% if sort=='rating' %}selected{% endif %}>По рейтингу</option><option value="apps" {% if sort=='apps' %}selected{% endif %}>По числу приложений</option><option value="reviews" {% if sort=='reviews' %}selected{% endif %}>По отзывам</option><option value="installs" {% if sort=='installs' %}selected{% endif %}>По установкам</option><option value="name" {% if sort=='name' %}selected{% endif %}>По названию</option></select></label>
+  <button type="submit">Применить</button><a class="reset-link" href="/developers">Сбросить</a>
+</form>
+<div class="result-line">Найдено разработчиков: <b>{{ '{:,}'.format(total).replace(',', ' ') }}</b>. В таблице показаны первые 300 результатов.</div>
+<div class="table-wrap"><table><thead><tr><th>Разработчик</th><th>Приложения</th><th>Средний рейтинг</th><th>Отзывы</th><th>Установки</th><th>Категории</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a class="table-link" href="/developer/{{ r.developer|urlencode }}">{{ r.developer }}</a></td><td>{{ r.app_count }}</td><td>{{ '%.2f'|format(r.average_rating) if r.average_rating==r.average_rating else '—' }}</td><td>{{ '{:,.0f}'.format(r.reviews).replace(',', ' ') }}</td><td>{{ '{:,.0f}'.format(r.installs).replace(',', ' ') }}</td><td>{{ r.categories }}</td></tr>{% else %}<tr><td colspan="6" class="empty">По заданным условиям ничего не найдено. Измените фильтры.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

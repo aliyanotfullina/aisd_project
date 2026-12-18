@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Подбор разработчика</h1>
+<p class="lead">Задайте параметры приложений, которые вас интересуют. Система найдёт разработчиков, у которых есть приложения с такими характеристиками.</p>
+<form method="post" class="panel form-grid">
+  <label>Категория приложений<select name="category"><option value="">Любая категория</option>{% for c in categories %}<option value="{{ c }}" {% if selected.category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Минимальный рейтинг<input name="rating" type="number" min="0" max="5" step="0.1" value="{{ selected.rating }}"></label>
+  <label>Минимум установок<input name="installs" type="number" min="0" value="{{ selected.installs }}"></label>
+  <button type="submit">Найти разработчиков</button>
+</form>
+{% if result %}<h2>Подходящие разработчики</h2><p class="result-line">Найдено: {{ result|length }}</p><div class="developer-cards">{% for r in result %}<article class="developer-card"><h3><a href="/developer/{{ r.developer|urlencode }}">{{ r.developer }}</a></h3><div class="mini-stats"><span><b>{{ r.app_count }}</b> приложений</span><span><b>{{ '%.2f'|format(r.average_rating) if r.average_rating==r.average_rating else '—' }}</b> рейтинг</span><span><b>{{ '{:,.0f}'.format(r.reviews).replace(',', ' ') }}</b> отзывов</span></div><p>{{ r.categories }}</p><a class="text-link" href="/developer/{{ r.developer|urlencode }}">Открыть профиль →</a></article>{% endfor %}</div>{% elif searched %}<p class="notice">По заданным условиям разработчики не найдены. Попробуйте снизить рейтинг или число установок.</p>{% endif %}
+{% endblock %}

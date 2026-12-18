@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Сравнение разработчиков</h1>
+<p class="lead">Выберите от двух до трёх компаний. Для выбора не нужно удерживать клавиши Ctrl.</p>
+<form method="post" class="panel compare-form">
+  <div class="compare-selects">
+    {% for number in [1,2,3] %}
+    <label>Разработчик {{ number }}
+      <select name="developer{{ number }}">
+        <option value="">Не выбран</option>
+        {% for name in options %}<option value="{{ name }}" {% if selected_values['developer' ~ number] == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+  </div>
+  <p class="hint">Можно выбрать две или три разные компании. Повторяющиеся варианты будут учтены только один раз.</p>
+  <button type="submit">Сравнить разработчиков</button>
+</form>
+{% if result|length >= 2 %}
+<h2>Результаты сравнения</h2>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Показатель</th>{% for r in result %}<th>{{ r.developer }}</th>{% endfor %}</tr></thead><tbody>
+{% for key,label in [('app_count','Количество приложений'),('average_rating','Средний рейтинг'),('reviews','Количество отзывов'),('installs','Минимальные установки суммарно'),('categories','Категории')] %}<tr><th>{{ label }}</th>{% for r in result %}<td>{% if key=='average_rating' %}{{ '%.2f'|format(r[key]) if r[key]==r[key] else '—' }}{% elif key in ['reviews','installs'] %}{{ '{:,.0f}'.format(r[key]).replace(',', ' ') }}{% else %}{{ r[key] }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% elif result|length == 1 %}<p class="notice">Выбран только один разработчик. Выберите ещё хотя бы одного для сравнения.</p>
+{% elif request.method == 'POST' %}<p class="notice">Выберите не менее двух разработчиков.</p>{% endif %}
+{% endblock %}

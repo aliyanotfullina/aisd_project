@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Каталог приложений</h1><p class="lead">Поиск приложений Google Play по названию, категории и пользовательским показателям.</p>
+<form class="filters" method="get">
+<label class="wide">Название приложения<input name="q" value="{{ q }}" placeholder="Введите название"></label>
+<label>Категория<select name="category"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+<label>Минимальный рейтинг<input name="minimum" type="number" min="0" max="5" step="0.1" value="{{ minimum }}"></label>
+<label>Сортировка<select name="sort"><option value="installs" {% if sort=='installs' %}selected{% endif %}>По установкам</option><option value="rating" {% if sort=='rating' %}selected{% endif %}>По рейтингу</option><option value="reviews" {% if sort=='reviews' %}selected{% endif %}>По отзывам</option><option value="name" {% if sort=='name' %}selected{% endif %}>По названию</option></select></label>
+<button type="submit">Найти</button><a class="reset-link" href="/apps">Сбросить</a></form>
+<p class="result-line">Найдено приложений: <b>{{ '{:,}'.format(total).replace(',', ' ') }}</b>. Показаны первые 300.</p>
+<div class="table-wrap"><table><thead><tr><th>Приложение</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th>Установки</th><th>Разработчик</th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a['App Name'] }}</td><td>{{ a['Category'] }}</td><td>{{ '%.2f'|format(a['Rating']) if a['Rating']==a['Rating'] else '—' }}</td><td>{{ '{:,.0f}'.format(a['Rating Count']|float).replace(',', ' ') }}</td><td>{{ '{:,.0f}'.format(a['Minimum Installs']|float).replace(',', ' ') }}</td><td>{% if a['Developer Id'] %}<a class="table-link" href="/developer/{{ a['Developer Id']|urlencode }}">{{ a['Developer Id'] }}</a>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="empty">Приложения не найдены.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

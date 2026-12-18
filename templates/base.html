@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Анализ рынка разработчиков мобильных приложений{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="/">Анализ рынка разработчиков</a>
+  <nav>
+    <a href="/">Главная</a><a href="/developers">Разработчики</a><a href="/apps">Приложения</a><a href="/analytics">Аналитика</a><a href="/recommend">Подбор</a><a href="/compare">Сравнение</a><a href="/algorithms">Алгоритмы</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="wrap">Анализ данных приложений Google Play</div></footer>
+</body>
+</html>
